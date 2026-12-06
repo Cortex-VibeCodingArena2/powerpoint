@@ -20,6 +20,7 @@ const WHY_NOW_SIGNALS = [
     figure: "212 900",
     label: "PME 10–50 en France",
     meta: "Insee 2024 · 5–9 sal. hors calcul",
+    highlight: true,
   },
 ] as const;
 
@@ -48,25 +49,32 @@ export function Slide04Market() {
         transition={{ duration: 0.58, delay: 0.14, ease: EASE }}
         className="mt-14 grid w-full grid-cols-1 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
-        {WHY_NOW_SIGNALS.map((item, idx) => (
-          <motion.div
-            key={item.figure}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.22 + idx * 0.08, ease: EASE }}
-            className="flex flex-col items-center px-6 py-7"
-          >
-            <div className="font-mono text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-none tracking-[-0.045em] text-[var(--text-primary)] tabular-nums">
-              {item.figure}
-            </div>
-            <div className="mt-3 text-[1rem] font-medium text-[var(--text-primary)]">
-              {item.label}
-            </div>
-            <div className="mt-1.5 font-mono text-[0.75rem] text-[var(--text-tertiary)]">
-              {item.meta}
-            </div>
-          </motion.div>
-        ))}
+        {WHY_NOW_SIGNALS.map((item, idx) => {
+          const isHighlight = "highlight" in item && item.highlight;
+          return (
+            <motion.div
+              key={item.figure}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.48, delay: 0.22 + idx * 0.08, ease: EASE }}
+              className="flex flex-col items-center px-6 py-7"
+            >
+              <div
+                className={`font-mono text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-none tracking-[-0.045em] tabular-nums ${
+                  isHighlight ? "text-[#2563eb]" : "text-[var(--text-primary)]"
+                }`}
+              >
+                {item.figure}
+              </div>
+              <div className="mt-3 text-[1rem] font-medium text-[var(--text-primary)]">
+                {item.label}
+              </div>
+              <div className="mt-1.5 font-mono text-[0.75rem] text-[var(--text-tertiary)]">
+                {item.meta}
+              </div>
+            </motion.div>
+          );
+        })}
       </motion.div>
     </div>
   );
