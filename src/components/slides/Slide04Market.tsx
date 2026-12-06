@@ -9,17 +9,14 @@ const WHY_NOW_SIGNALS = [
   {
     figure: "35,8 %",
     label: "achètent du cloud payant",
-    meta: "France · Insee TIC 2025",
   },
   {
     figure: "15 %",
     label: "structurent déjà l’IA",
-    meta: "France · Insee TIC 2025",
   },
   {
     figure: "212 900",
     label: "PME 10–50 en France",
-    meta: "Insee 2024 · 5–9 sal. hors calcul",
     highlight: true,
   },
 ] as const;
@@ -68,9 +65,6 @@ export function Slide04Market() {
               </div>
               <div className="mt-3 text-[1rem] font-medium text-[var(--text-primary)]">
                 {item.label}
-              </div>
-              <div className="mt-1.5 font-mono text-[0.75rem] text-[var(--text-tertiary)]">
-                {item.meta}
               </div>
             </motion.div>
           );
