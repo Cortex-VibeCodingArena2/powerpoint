@@ -16,8 +16,8 @@ export function Slide08Closing() {
         transition={{ duration: 0.65, ease: EASE }}
         className="mb-10"
       >
-        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_14px_36px_-14px_rgba(11,11,13,0.14)] sm:h-[72px] sm:w-[72px]">
-          <AjnaMark className="h-[22px] w-auto text-[#0b0b0d] sm:h-[26px]" />
+        <div className="flex h-24 w-24 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_18px_44px_-14px_rgba(11,11,13,0.16)] sm:h-[108px] sm:w-[108px]">
+          <AjnaMark className="h-[36px] w-auto text-[#0b0b0d] sm:h-[42px]" />
         </div>
       </motion.div>
 
