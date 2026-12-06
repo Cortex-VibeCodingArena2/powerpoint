@@ -113,12 +113,12 @@ export const ACTIVE_SLIDES: SlideDefinition[] = [
         "Tarification figée : 10 € / siège / mois (socle outil, sans crédit IA inclus).",
         "Option IA à l'usage : coût Mistral × 1,3 (marge 30 % du coût, soit 23 % du montant facturé), plafonnée à 10 € / mois.",
         "BYOK : le client peut connecter sa propre clé API sans payer l'option IA chez Ajna.",
-        "2 % du TAM UE (régime établi, sans calendrier) : 31 400 PME · 471 500 sièges → 56,6 M€ outil (83 %) + 11,3 M€ IA (marge 2,6 M€) = ≈ 68 M€ CA/an.",
+        "2 % du TAM UE (régime établi, sans calendrier) : 31 400 PME · 471 500 sièges → 56,6 M€ outil (83 %) + 11,3 M€ IA (marge 2,6 M€), soit ≈ 68 M€ de CA/an.",
         "Variante 2 % SAM UE : ≈ 15 500 PME → 27,9 M€ outil/an. Variante 2 % France (Eurostat) : ≈ 3 100 PME → 5,7 M€ outil/an.",
       ],
       hypotheses: [
         "15 sièges moyens par PME (1 800 € outil/an).",
-        "Consommation IA moyenne estimée à 2 € facturés / siège / mois (non mesurée en prod).",
+        "Consommation IA moyenne estimée à 2 € facturés / siège / mois (non mesurée en production).",
         "Utilisateur très gourmand estimé à 5 €/mois max de coût Mistral.",
       ],
       limits: [
@@ -231,7 +231,7 @@ export const POSITIONING_COMPETITORS: PositioningCompetitor[] = [
   {
     id: "enterprise",
     name: "Suites Enterprise",
-    tag: "Glean · SAP · sur-mesure",
+    tag: "Glean · SAP · sur mesure",
     x: 20,
     y: 72,
     summary: "Gouvernance lourde, déploiements sur devis et tickets hors portée des PME de 10 à 50 salariés.",
