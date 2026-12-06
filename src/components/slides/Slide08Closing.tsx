@@ -48,8 +48,8 @@ export function Slide08Closing() {
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{
-                  pathLength: { duration: 0.75, delay: 5, ease: EASE },
-                  opacity: { duration: 0.12, delay: 5 },
+                  pathLength: { duration: 0.75, delay: 3.5, ease: EASE },
+                  opacity: { duration: 0.12, delay: 3.5 },
                 }}
               />
             </svg>
