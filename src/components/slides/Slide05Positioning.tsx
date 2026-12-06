@@ -31,37 +31,85 @@ export function Slide05Positioning() {
       >
         {/* Matrix Plot Area */}
         <div className="relative h-[330px] w-full sm:h-[390px]">
-          {/* Quadrant grid */}
+          {/* Quadrant grid + crisp central axes with arrowheads */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 bottom-2 top-7 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)]/70"
+            className="pointer-events-none absolute inset-x-4 bottom-2 top-8 rounded-2xl border border-black/14 bg-[var(--bg-surface-subtle)]/75"
           >
             {/* Sweet spot quadrant tint (top-right) */}
             <div
               className="absolute right-0 top-0 h-1/2 w-1/2 rounded-tr-2xl"
               style={{
                 background:
-                  "radial-gradient(circle at 78% 24%, rgba(11, 11, 13, 0.075), rgba(11, 11, 13, 0.025) 54%, transparent 80%)",
+                  "radial-gradient(circle at 78% 24%, rgba(37, 99, 235, 0.085), rgba(11, 11, 13, 0.03) 54%, transparent 80%)",
               }}
             />
-            {/* Center crosshairs */}
-            <div className="absolute inset-x-0 top-1/2 h-px bg-[var(--border-hairline)]" />
-            <div className="absolute inset-y-0 left-1/2 w-px bg-[var(--border-hairline)]" />
+
+            {/* Orthogonal central axes with sharp arrowheads */}
+            <svg
+              viewBox="0 0 1000 500"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
+              {/* Horizontal axis */}
+              <line
+                x1="14"
+                y1="250"
+                x2="984"
+                y2="250"
+                stroke="#0b0b0d"
+                strokeOpacity="0.34"
+                strokeWidth="2"
+              />
+              {/* Vertical axis */}
+              <line
+                x1="500"
+                y1="486"
+                x2="500"
+                y2="16"
+                stroke="#0b0b0d"
+                strokeOpacity="0.34"
+                strokeWidth="2"
+              />
+            </svg>
+
+            {/* Top arrowhead */}
+            <div
+              className="absolute left-1/2 top-2 -translate-x-1/2"
+              style={{
+                width: 0,
+                height: 0,
+                borderLeft: "5px solid transparent",
+                borderRight: "5px solid transparent",
+                borderBottom: "8px solid rgba(11, 11, 13, 0.45)",
+              }}
+            />
+            {/* Right arrowhead */}
+            <div
+              className="absolute right-2 top-1/2 -translate-y-1/2"
+              style={{
+                width: 0,
+                height: 0,
+                borderTop: "5px solid transparent",
+                borderBottom: "5px solid transparent",
+                borderLeft: "8px solid rgba(11, 11, 13, 0.45)",
+              }}
+            />
           </div>
 
           {/* Axis Labels */}
-          <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 font-mono text-[0.6875rem] font-medium tracking-[0.04em] uppercase text-[var(--text-primary)]">
-            Contrôle & Gouvernance des données ↑
+          <span className="pointer-events-none absolute left-1/2 top-0.5 -translate-x-1/2 font-mono text-[0.75rem] font-semibold tracking-[0.03em] uppercase text-[#0b0b0d]">
+            Contrôle & gouvernance des données ↑
           </span>
-          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.6875rem] text-[var(--text-tertiary)]">
-            Lourd · Sur devis
+          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.75rem] font-medium text-[#52525b]">
+            ← Lourd · Sur devis
           </span>
-          <span className="pointer-events-none absolute bottom-5 right-8 font-mono text-[0.6875rem] font-medium text-[var(--text-primary)]">
+          <span className="pointer-events-none absolute bottom-5 right-8 font-mono text-[0.75rem] font-semibold text-[#0b0b0d]">
             Simple · Coût maîtrisé →
           </span>
 
           {/* Competitor Nodes */}
-          <div className="absolute inset-x-4 bottom-2 top-7">
+          <div className="absolute inset-x-4 bottom-2 top-8">
             {POSITIONING_COMPETITORS.map((comp, idx) => {
               const isSelected = selectedId === comp.id;
               const leftPct = `${comp.x}%`;
