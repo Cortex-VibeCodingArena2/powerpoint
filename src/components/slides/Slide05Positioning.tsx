@@ -17,27 +17,27 @@ export function Slide05Positioning() {
     POSITIONING_COMPETITORS[3];
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1260px] flex-col justify-center px-6 py-4 text-[#f5f5f7] sm:px-10">
+    <div className="mx-auto my-auto flex w-full max-w-[1260px] flex-col justify-center px-6 py-2 text-[#f5f5f7] sm:px-10">
       {/* Headline — Obsidian pure ink */}
       <motion.h1
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="ajna-hero-title-glow max-w-[26ch] text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
+        className="ajna-hero-title-glow max-w-[28ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
       >
         Souveraine, gouvernée et lisible — là où le marché laisse un vide.
       </motion.h1>
 
-      <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+      <div className="mt-6 grid items-stretch gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
         {/* Left: Interactive 2D Positioning Matrix */}
         <motion.div
           initial={{ opacity: 0, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-          className="relative flex flex-col justify-between rounded-[24px] border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl sm:p-6"
+          className="relative flex flex-col justify-between rounded-[24px] border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl"
         >
           {/* Matrix Plot Area */}
-          <div className="relative h-[300px] w-full sm:h-[340px]">
+          <div className="relative h-[270px] w-full sm:h-[305px]">
             {/* Quadrant grid */}
             <div
               aria-hidden="true"

@@ -15,7 +15,7 @@ const ANCHORS = [
 
 export function Slide08Closing() {
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden px-6 text-center text-[#f5f5f7] sm:px-12">
+    <div className="relative flex min-h-full w-full flex-1 flex-col items-center justify-center overflow-hidden px-6 text-center text-[#f5f5f7] sm:px-12">
       {/* Live concentric orbital stipple field (Ajna signature) */}
       <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
         <ObsidianHorizonCanvas density="normal" />

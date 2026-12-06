@@ -60,7 +60,7 @@ function PortraitFrame({
         setIsDragging(false);
         handleFile(e.dataTransfer.files?.[0]);
       }}
-      className="relative aspect-[4/4.3] w-full overflow-hidden rounded-[16px] border border-[var(--border-hairline)] bg-[#0b0b0e]"
+      className="relative aspect-[4/3.8] w-full overflow-hidden rounded-[16px] border border-[var(--border-hairline)] bg-[#0b0b0e]"
     >
       {/* Hidden static file probe so dropping public/team/<slug>.jpg works automatically */}
       {!customSrc && !staticFailed && (
@@ -198,14 +198,14 @@ export function Slide07Team() {
   };
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1280px] flex-col justify-center px-6 py-4 sm:px-10">
+    <div className="mx-auto my-auto flex w-full max-w-[1280px] flex-col justify-center px-6 py-2 sm:px-10">
       {/* Header row: Title + crisp 32h delivery badges */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: EASE }}
-          className="max-w-[22ch] text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
+          className="max-w-[24ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
         >
           5 bâtisseurs. 32 heures. Un produit en production.
         </motion.h1>
@@ -228,7 +228,7 @@ export function Slide07Team() {
       </div>
 
       {/* 5-column team gallery */}
-      <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {TEAM_MEMBERS.map((member, idx) => (
           <motion.div
             key={member.id}

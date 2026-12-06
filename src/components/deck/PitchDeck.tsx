@@ -307,7 +307,7 @@ export function PitchDeck() {
               animate="center"
               exit="exit"
               aria-label={`Slide ${currentSlide.code} : ${currentSlide.label}`}
-              className="h-full w-full"
+              className="flex min-h-full w-full flex-col"
             >
               <ActiveComponent />
             </motion.section>

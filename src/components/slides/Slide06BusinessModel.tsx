@@ -13,18 +13,18 @@ export function Slide06BusinessModel() {
     REVENUE_SCENARIOS.find((s) => s.id === scenarioId) ?? REVENUE_SCENARIOS[2];
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[1260px] flex-col justify-center px-6 py-4 sm:px-10">
+    <div className="mx-auto my-auto flex w-full max-w-[1260px] flex-col justify-center px-6 py-2 sm:px-10">
       {/* Headline */}
       <motion.h1
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="max-w-[26ch] text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
+        className="max-w-[28ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
       >
         Un socle SaaS récurrent. Une IA à l’usage, plafonnée.
       </motion.h1>
 
-      <div className="mt-8 grid items-stretch gap-7 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
+      <div className="mt-6 grid items-stretch gap-7 lg:grid-cols-[0.95fr_1.15fr] lg:gap-9">
         {/* Left: Authentic Ajna Obsidian Pricing Monolith (echoes LandingPage.tsx) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
