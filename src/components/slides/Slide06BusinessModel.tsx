@@ -5,6 +5,13 @@ import { motion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const INCLUDED_ITEMS = [
+  "Connexion aux outils",
+  "Alertes & Processus",
+  "Gouvernance des données",
+  "IA de votre choix",
+] as const;
+
 const POTENTIALS = [
   {
     id: "france",
@@ -55,9 +62,17 @@ export function Slide06BusinessModel() {
               </span>
             </div>
 
-            <p className="mt-4 max-w-[34ch] text-[0.9375rem] leading-relaxed text-zinc-400">
-              Connecteurs, gouvernance, processus & alertes. Sans crédit IA inclus.
-            </p>
+            <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-zinc-200">
+              {INCLUDED_ITEMS.map((item) => (
+                <li key={item} className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-200"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="relative z-10 mt-8 rounded-2xl border border-white/14 bg-white/[0.065] p-5">
