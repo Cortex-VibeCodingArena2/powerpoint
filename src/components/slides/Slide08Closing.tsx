@@ -33,26 +33,14 @@ export function Slide08Closing() {
           Ajna la rend{" "}
           <span className="relative inline-block whitespace-nowrap">
             sous contrôle
-            <svg
+            <motion.span
               aria-hidden="true"
-              viewBox="0 0 320 18"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute -bottom-1.5 left-0 h-[0.22em] w-full overflow-visible"
-            >
-              <motion.path
-                d="M 3 12 Q 160 4 317 10"
-                fill="none"
-                stroke="#0b0b0d"
-                strokeWidth="5.5"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{
-                  pathLength: { duration: 0.75, delay: 3.5, ease: EASE },
-                  opacity: { duration: 0.12, delay: 3.5 },
-                }}
-              />
-            </svg>
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.7, delay: 3.5, ease: EASE }}
+              style={{ transformOrigin: "left" }}
+              className="pointer-events-none absolute -bottom-1.5 left-0 h-[0.09em] w-full bg-[#0b0b0d]"
+            />
           </span>
           .
         </span>
