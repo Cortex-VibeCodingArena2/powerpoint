@@ -1,104 +1,101 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
-import { Play, Upload } from "lucide-react";
-import { AjnaMark } from "@/components/brand/AjnaLogo";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/**
- * URL de la vidéo de démo (.mp4 direct ou lien Google Drive /preview).
- * Laisser vide tant que le lien Google Drive n'est pas intégré.
- */
-const DEMO_VIDEO_URL = process.env.NEXT_PUBLIC_DEMO_VIDEO_URL?.trim() || "";
-
-function isGoogleDrivePreview(url: string) {
-  return url.includes("drive.google.com");
-}
+const DEMO_VIDEOS = [
+  {
+    id: "part-1",
+    label: "Démo 1",
+    fileId: "1ql4T8U8nUmcvDhgGjFhoFuAoI1181e6C",
+    title: "Démo Ajna 1",
+  },
+  {
+    id: "part-2",
+    label: "Démo 2",
+    fileId: "1nDLp_GCt7_SWVjaIGHsnLzOirLt5Ky3z",
+    title: "Démo Ajna 2",
+  },
+  {
+    id: "part-3",
+    label: "Démo 3",
+    fileId: "1lCqRgOo03776H3Cih7-piMtLUzpAmFyi",
+    title: "Démo Ajna 3",
+  },
+] as const;
 
 export function Slide03Demo() {
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const [localVideoUrl, setLocalVideoUrl] = useState<string>("");
-
-  const activeUrl = localVideoUrl || DEMO_VIDEO_URL;
-
-  const handleFile = (file: File | undefined) => {
-    if (!file || !file.type.startsWith("video/")) return;
-    const objectUrl = URL.createObjectURL(file);
-    setLocalVideoUrl(objectUrl);
-  };
+  const [activeId, setActiveId] = useState<(typeof DEMO_VIDEOS)[number]["id"]>("part-1");
+  const activeVideo =
+    DEMO_VIDEOS.find((v) => v.id === activeId) ?? DEMO_VIDEOS[0];
 
   return (
     <div className="mx-auto my-auto flex w-full max-w-[1040px] flex-col items-center justify-center px-6 py-2 sm:px-10">
-      <motion.h1
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: EASE }}
-        className="text-center text-[clamp(1.85rem,3.3vw,2.95rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
-      >
-        La démo live.
-      </motion.h1>
+      {/* Header + 3-part switcher */}
+      <div className="flex w-full max-w-[920px] flex-wrap items-center justify-between gap-4">
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
+        >
+          La démo live.
+        </motion.h1>
 
-      {/* 16:9 Cinema Stage */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
+          role="tablist"
+          aria-label="Parties de la démo vidéo"
+          className="inline-flex rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1 shadow-xs"
+        >
+          {DEMO_VIDEOS.map((video) => {
+            const isActive = video.id === activeId;
+            return (
+              <button
+                key={video.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveId(video.id)}
+                className={`relative cursor-pointer rounded-lg px-3.5 py-1.5 text-[0.8125rem] font-medium transition-colors ${
+                  isActive
+                    ? "text-white"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="demo-video-tab"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-lg bg-[#0b0b0d]"
+                  />
+                )}
+                <span className="relative z-10">{video.label}</span>
+              </button>
+            );
+          })}
+        </motion.div>
+      </div>
+
+      {/* 16:9 Direct Embedded Google Drive Player */}
       <motion.div
         initial={{ opacity: 0, scale: 0.985 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-        className="ajna-obsidian-field relative mt-6 aspect-video w-full max-w-[900px] overflow-hidden rounded-[24px] border border-black/12 shadow-[0_32px_84px_-26px_rgba(5,5,7,0.45)]"
+        transition={{ duration: 0.58, delay: 0.12, ease: EASE }}
+        className="relative mt-5 aspect-video w-full max-w-[920px] overflow-hidden rounded-[22px] border border-black/12 bg-[#050507] shadow-[0_32px_84px_-26px_rgba(5,5,7,0.45)]"
       >
-        {activeUrl ? (
-          isGoogleDrivePreview(activeUrl) ? (
-            <iframe
-              src={activeUrl}
-              title="Démo vidéo Ajna"
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              className="relative z-10 h-full w-full border-0"
-            />
-          ) : (
-            <video
-              src={activeUrl}
-              controls
-              playsInline
-              className="relative z-10 h-full w-full bg-black object-contain"
-            />
-          )
-        ) : (
-          <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center text-[#f5f5f7]">
-            <div className="ajna-aperture-pulse flex h-20 w-20 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] backdrop-blur-xl">
-              <Play className="ml-1 h-7 w-7 text-white" aria-hidden="true" />
-            </div>
-
-            <div className="mt-6 flex items-center gap-2.5 text-zinc-300">
-              <AjnaMark className="h-[15px] w-auto text-white" />
-              <span className="text-[1rem] font-medium text-white">
-                Vidéo de démo en attente du lien Google Drive (.mp4)
-              </span>
-            </div>
-
-            <input
-              ref={inputRef}
-              type="file"
-              accept="video/mp4,video/*"
-              aria-label="Charger une vidéo locale"
-              onChange={(e) => {
-                handleFile(e.target.files?.[0]);
-                e.target.value = "";
-              }}
-              className="hidden"
-            />
-
-            <button
-              type="button"
-              onClick={() => inputRef.current?.click()}
-              className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/16 bg-white/[0.07] px-4 py-2 text-[0.8125rem] font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.13] hover:text-white"
-            >
-              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Charger un .mp4 local</span>
-            </button>
-          </div>
-        )}
+        <iframe
+          key={activeVideo.fileId}
+          src={`https://drive.google.com/file/d/${activeVideo.fileId}/preview`}
+          title={activeVideo.title}
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          className="h-full w-full border-0"
+        />
       </motion.div>
     </div>
   );
