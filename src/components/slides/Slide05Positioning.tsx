@@ -101,7 +101,7 @@ export function Slide05Positioning() {
           <span className="pointer-events-none absolute left-1/2 top-0.5 -translate-x-1/2 font-mono text-[0.75rem] font-semibold tracking-[0.03em] uppercase text-[#0b0b0d]">
             Contrôle & gouvernance des données ↑
           </span>
-          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.75rem] font-medium text-[#52525b]">
+          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.75rem] font-semibold text-[#0b0b0d]">
             ← Lourd · Sur devis
           </span>
           <span className="pointer-events-none absolute bottom-5 right-8 font-mono text-[0.75rem] font-semibold text-[#0b0b0d]">

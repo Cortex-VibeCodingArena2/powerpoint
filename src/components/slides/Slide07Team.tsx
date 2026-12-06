@@ -197,13 +197,15 @@ export function Slide07Team() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="max-w-[34ch] text-balance text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)]"
+        className="text-[clamp(1.45rem,2.45vw,2.2rem)] font-semibold leading-[1.14] tracking-[-0.038em] text-[var(--text-primary)]"
       >
-        5 futurs ingénieurs DATA-IA. 32 heures. Un produit mis en place.
+        <span className="block">5 futurs ingénieurs IA & Cybersécurité.</span>
+        <span className="block">32 heures.</span>
+        <span className="block">Un produit mis en place.</span>
       </motion.h1>
 
       {/* 5-column team gallery */}
-      <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {TEAM_MEMBERS.map((member, idx) => (
           <motion.div
             key={member.id}
