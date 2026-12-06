@@ -1,4 +1,4 @@
-export type SlideTheme = "studio" | "obsidian";
+export type SlideTheme = "studio" | "obsidian" | "white";
 
 export interface SlideDefinition {
   id: string;
@@ -152,7 +152,7 @@ export const ACTIVE_SLIDES: SlideDefinition[] = [
     code: "08",
     label: "Le closing",
     subtitle: "Une phrase qui reste en tête du jury",
-    theme: "obsidian",
+    theme: "white",
     status: "active",
     juryNotes: {
       title: "Clôture & ouverture Q&A",

@@ -198,7 +198,9 @@ export function PitchDeck() {
         className={`relative flex h-dvh w-screen flex-col overflow-hidden transition-colors duration-500 ${
           isObsidian
             ? "ajna-obsidian-field text-[#f5f5f7]"
-            : "ajna-studio-field text-[var(--text-primary)]"
+            : currentSlide.theme === "white"
+              ? "bg-white text-[#0b0b0d]"
+              : "ajna-studio-field text-[var(--text-primary)]"
         }`}
       >
         {/* ===================================================================

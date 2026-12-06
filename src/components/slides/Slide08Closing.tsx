@@ -3,50 +3,58 @@
 import React from "react";
 import { motion } from "motion/react";
 import { AjnaMark } from "@/components/brand/AjnaLogo";
-import { ObsidianHorizonCanvas } from "@/components/deck/ObsidianHorizonCanvas";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Slide08Closing() {
   return (
-    <div className="relative flex min-h-full w-full flex-1 flex-col items-center justify-center overflow-hidden px-6 text-center text-[#f5f5f7] sm:px-12">
-      {/* Live concentric orbital stipple field (Ajna signature) */}
-      <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
-        <ObsidianHorizonCanvas density="normal" />
-      </div>
-
-      {/* Subtle radial dark vignette behind text for guaranteed contrast */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{
-          background:
-            "radial-gradient(ellipse 56% 48% at 50% 50%, rgba(5, 5, 7, 0.86) 0%, rgba(5, 5, 7, 0.42) 60%, transparent 100%)",
-        }}
-      />
-
+    <div className="relative flex min-h-full w-full flex-1 flex-col items-center justify-center overflow-hidden bg-white px-6 text-center text-[#0b0b0d] sm:px-12">
       {/* Focal optical aperture emblem */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.78 }}
+        initial={{ opacity: 0, scale: 0.82 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="relative z-10 mb-9"
+        transition={{ duration: 0.65, ease: EASE }}
+        className="mb-10"
       >
-        <div className="ajna-aperture-pulse relative flex h-16 w-16 items-center justify-center rounded-full border border-white/22 bg-[#08080c]/90 backdrop-blur-xl sm:h-[74px] sm:w-[74px]">
-          <AjnaMark className="h-[22px] w-auto text-[#f5f5f7] sm:h-[26px]" />
+        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-black/10 bg-white shadow-[0_14px_36px_-14px_rgba(11,11,13,0.14)] sm:h-[72px] sm:w-[72px]">
+          <AjnaMark className="h-[22px] w-auto text-[#0b0b0d] sm:h-[26px]" />
         </div>
       </motion.div>
 
-      {/* The single unforgettable closing sentence */}
+      {/* Closing statement in pure black ink with animated underline on "sous contrôle" */}
       <motion.h1
-        initial={{ opacity: 0, y: 22 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.72, delay: 0.12, ease: EASE }}
-        className="ajna-hero-title-glow relative z-10 max-w-[22ch] text-balance text-[clamp(2.25rem,4.9vw,4.35rem)] font-semibold leading-[1.09] tracking-[-0.042em]"
+        transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
+        className="max-w-[22ch] text-balance text-[clamp(2.35rem,5vw,4.5rem)] font-semibold leading-[1.12] tracking-[-0.042em] text-[#0b0b0d]"
       >
         L’intelligence de votre entreprise existe déjà.{" "}
-        <span className="text-cyan-200">
-          Ajna la rend actionnable, vérifiée et sous contrôle.
+        <span className="block sm:inline">
+          Ajna la rend{" "}
+          <span className="relative inline-block whitespace-nowrap">
+            sous contrôle
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 320 18"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute -bottom-1.5 left-0 h-[0.22em] w-full overflow-visible"
+            >
+              <motion.path
+                d="M 3 12 Q 160 4 317 10"
+                fill="none"
+                stroke="#0b0b0d"
+                strokeWidth="5.5"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{
+                  pathLength: { duration: 0.75, delay: 0.55, ease: EASE },
+                  opacity: { duration: 0.12, delay: 0.55 },
+                }}
+              />
+            </svg>
+          </span>
+          .
         </span>
       </motion.h1>
     </div>
