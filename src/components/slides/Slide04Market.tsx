@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "motion/react";
-import { MARKET_TIERS } from "@/data/deck-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -10,153 +9,74 @@ const WHY_NOW_SIGNALS = [
   {
     figure: "35,8 %",
     label: "achètent du cloud payant",
-    meta: "PME 10–50 · France · Insee TIC 2025",
+    meta: "France · Insee TIC 2025",
   },
   {
     figure: "15 %",
     label: "structurent déjà l’IA",
-    meta: "Fenêtre d’adoption grande ouverte",
+    meta: "France · Insee TIC 2025",
   },
   {
     figure: "212 900",
     label: "PME 10–50 en France",
-    meta: "Point d’entrée · 5–9 sal. hors calcul",
+    meta: "Insee 2024 · 5–9 sal. hors calcul",
   },
 ] as const;
 
 export function Slide04Market() {
-  const [activeTier, setActiveTier] = useState<string>("som");
-
   return (
-    <div className="mx-auto my-auto flex w-full max-w-[1260px] flex-col justify-center px-6 py-2 sm:px-10">
-      <div className="grid items-center gap-8 lg:grid-cols-[0.92fr_1.18fr] lg:gap-12">
-        {/* Left column: Giant "1,57 million" hero figure + 3 crisp signals */}
-        <div className="flex flex-col justify-between">
+    <div className="mx-auto my-auto flex w-full max-w-[1100px] flex-col items-center justify-center px-6 py-4 text-center sm:px-10">
+      {/* Monumental Hero Figure */}
+      <motion.div
+        initial={{ opacity: 0, y: 22 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.62, ease: EASE }}
+        className="flex flex-col items-center"
+      >
+        <h1 className="text-[clamp(3.75rem,8.8vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.06em] text-[var(--text-primary)] tabular-nums">
+          1,57 million
+        </h1>
+        <p className="mt-5 text-[clamp(1.25rem,2.3vw,1.9rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[var(--text-secondary)]">
+          de PME européennes de 10 à 50 salariés.
+        </p>
+      </motion.div>
+
+      {/* Hairline-divided 3-column key market signals */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.58, delay: 0.14, ease: EASE }}
+        className="mt-14 grid w-full grid-cols-1 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      >
+        {WHY_NOW_SIGNALS.map((item, idx) => (
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            key={item.figure}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: EASE }}
+            transition={{ duration: 0.48, delay: 0.22 + idx * 0.08, ease: EASE }}
+            className="flex flex-col items-center px-6 py-7"
           >
-            <h1 className="text-[clamp(3.25rem,5.5vw,5.15rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[var(--text-primary)] tabular-nums">
-              1,57 million
-            </h1>
-            <p className="mt-3 max-w-[26ch] text-balance text-[clamp(1.2rem,2vw,1.65rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[var(--text-secondary)]">
-              de PME européennes prêtes à basculer.
-            </p>
+            <div className="font-mono text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-none tracking-[-0.045em] text-[var(--text-primary)] tabular-nums">
+              {item.figure}
+            </div>
+            <div className="mt-3 text-[1rem] font-medium text-[var(--text-primary)]">
+              {item.label}
+            </div>
+            <div className="mt-1.5 font-mono text-[0.75rem] text-[var(--text-tertiary)]">
+              {item.meta}
+            </div>
           </motion.div>
+        ))}
+      </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-            className="mt-8 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]"
-          >
-            {WHY_NOW_SIGNALS.map((item, idx) => (
-              <motion.div
-                key={item.figure}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.16 + idx * 0.07, ease: EASE }}
-                className="flex items-baseline justify-between gap-4 py-4.5"
-              >
-                <div>
-                  <div className="font-mono text-[clamp(1.6rem,2.4vw,2.25rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] tabular-nums">
-                    {item.figure}
-                  </div>
-                  <div className="mt-1.5 text-[0.9375rem] font-medium text-[var(--text-primary)]">
-                    {item.label}
-                  </div>
-                </div>
-                <span className="max-w-[18ch] text-right text-[0.75rem] leading-snug text-[var(--text-tertiary)]">
-                  {item.meta}
-                </span>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Right column: Interactive TAM -> SAM -> 2% TAM Funnel Monolith */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
-          className="ajna-obsidian-field flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/12 p-6 text-[#f5f5f7] shadow-[0_28px_72px_-24px_rgba(5,5,7,0.5)] sm:p-7"
-        >
-          <div className="relative z-10 flex items-center justify-between gap-4">
-            <span className="text-[0.875rem] font-medium text-zinc-300">
-              Potentiel européen · 10 à 50 salariés
-            </span>
-            <span className="rounded-full border border-white/14 bg-white/[0.06] px-3 py-1 font-mono text-[0.75rem] text-cyan-200 tabular-nums">
-              15 sièges · 10 €/mois
-            </span>
-          </div>
-
-          {/* Stepped interactive funnel bars */}
-          <div className="relative z-10 my-5 space-y-3">
-            {MARKET_TIERS.map((tier, idx) => {
-              const isSelected = activeTier === tier.id;
-              const isHighlight = "highlight" in tier && tier.highlight;
-
-              return (
-                <button
-                  key={tier.id}
-                  type="button"
-                  onClick={() => setActiveTier(tier.id)}
-                  onMouseEnter={() => setActiveTier(tier.id)}
-                  className={`group block w-full cursor-pointer rounded-2xl border p-4 text-left transition-all duration-300 ${
-                    isSelected
-                      ? "border-cyan-200/40 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
-                      : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.055]"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className={`font-mono text-[0.75rem] font-medium ${
-                          isHighlight ? "text-cyan-200" : "text-zinc-400"
-                        }`}
-                      >
-                        {tier.badge}
-                      </span>
-                      <span className="text-[0.875rem] text-zinc-300">
-                        {tier.companies} PME
-                      </span>
-                    </div>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="font-mono text-[clamp(1.35rem,2.2vw,1.95rem)] font-semibold tracking-[-0.04em] text-white tabular-nums">
-                        {tier.revenue}
-                      </span>
-                      <span className="text-[0.75rem] text-zinc-400">{tier.unit}</span>
-                    </div>
-                  </div>
-
-                  {/* Animated proportional bar */}
-                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/[0.08]">
-                    <motion.div
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.72, delay: 0.25 + idx * 0.1, ease: EASE }}
-                      style={{ width: `${tier.widthPct}%`, transformOrigin: "left" }}
-                      className={`h-full rounded-full ${
-                        isHighlight
-                          ? "bg-gradient-to-r from-cyan-200 to-indigo-300"
-                          : "bg-white/75"
-                      }`}
-                    />
-                  </div>
-
-                  <p className="mt-2 text-[0.75rem] text-zinc-400">{tier.caption}</p>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-[0.75rem] text-zinc-400">
-            <span>Régime établi, sans échéance · 83 % revenu outil</span>
-            <span className="font-mono text-zinc-500">N : sources & limites</span>
-          </div>
-        </motion.div>
-      </div>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, delay: 0.42, ease: EASE }}
+        className="mt-6 font-mono text-[0.75rem] text-[var(--text-tertiary)]"
+      >
+        UE-27 · Eurostat 2023 · Appuyez sur N pour les sources détaillées
+      </motion.p>
     </div>
   );
 }
