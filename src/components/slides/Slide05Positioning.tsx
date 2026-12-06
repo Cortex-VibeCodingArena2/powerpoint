@@ -9,9 +9,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Slide05Positioning() {
   const [selectedId, setSelectedId] = useState<string>("ajna");
-  const selectedCompetitor =
-    POSITIONING_COMPETITORS.find((c) => c.id === selectedId) ??
-    POSITIONING_COMPETITORS[3];
 
   return (
     <div className="mx-auto my-auto flex w-full max-w-[960px] flex-col items-center justify-center px-6 py-2 text-[#f5f5f7] sm:px-10">
@@ -30,14 +27,14 @@ export function Slide05Positioning() {
         initial={{ opacity: 0, scale: 0.985 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-        className="relative mt-7 flex w-full max-w-[840px] flex-col justify-between rounded-[24px] border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl sm:p-6"
+        className="relative mt-7 flex w-full max-w-[840px] flex-col justify-between rounded-[24px] border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl sm:p-7"
       >
         {/* Matrix Plot Area */}
-        <div className="relative h-[300px] w-full sm:h-[360px]">
+        <div className="relative h-[330px] w-full sm:h-[390px]">
           {/* Quadrant grid */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-6 inset-y-6 rounded-2xl border border-white/10"
+            className="pointer-events-none absolute inset-x-4 bottom-2 top-7 rounded-2xl border border-white/10"
           >
             {/* Sweet spot quadrant glow (top-right) */}
             <div
@@ -56,18 +53,15 @@ export function Slide05Positioning() {
           <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-cyan-200/90">
             Contrôle & Gouvernance des données ↑
           </span>
-          <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-zinc-500">
-            Sans cloisonnement métier
-          </span>
-          <span className="pointer-events-none absolute bottom-8 left-9 font-mono text-[0.6875rem] text-zinc-500">
+          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.6875rem] text-zinc-500">
             Lourd · Sur devis
           </span>
-          <span className="pointer-events-none absolute bottom-8 right-9 font-mono text-[0.6875rem] text-cyan-200/80">
+          <span className="pointer-events-none absolute bottom-5 right-8 font-mono text-[0.6875rem] text-cyan-200/80">
             Simple · Coût maîtrisé →
           </span>
 
           {/* Competitor Nodes */}
-          <div className="absolute inset-x-6 inset-y-6">
+          <div className="absolute inset-x-4 bottom-2 top-7">
             {POSITIONING_COMPETITORS.map((comp, idx) => {
               const isSelected = selectedId === comp.id;
               const leftPct = `${comp.x}%`;
@@ -123,25 +117,6 @@ export function Slide05Positioning() {
             })}
           </div>
         </div>
-
-        {/* Interactive detail readout */}
-        <motion.div
-          key={selectedCompetitor.id}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25, ease: EASE }}
-          className="mt-4 flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-center"
-        >
-          <div className="text-[0.875rem]">
-            <span className="font-semibold text-white">
-              {selectedCompetitor.name}
-            </span>
-            <span className="mx-2 text-zinc-600">·</span>
-            <span className="text-zinc-300">
-              {selectedCompetitor.summary}
-            </span>
-          </div>
-        </motion.div>
       </motion.div>
     </div>
   );
