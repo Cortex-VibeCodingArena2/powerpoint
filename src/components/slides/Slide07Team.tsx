@@ -9,13 +9,6 @@ import { TEAM_MEMBERS, type TeamMember } from "@/data/deck-data";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STORAGE_KEY = "ajna-deck-team-photos-v1";
 
-const SHIPPED_METRICS = [
-  "32 heures",
-  "5 microservices",
-  "RAG hybride pgvector",
-  "Google Workspace live",
-] as const;
-
 function PortraitFrame({
   member,
   customSrc,
@@ -199,36 +192,18 @@ export function Slide07Team() {
 
   return (
     <div className="mx-auto my-auto flex w-full max-w-[1280px] flex-col justify-center px-6 py-2 sm:px-10">
-      {/* Header row: Title + crisp 32h delivery badges */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <motion.h1
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="max-w-[24ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
-        >
-          5 bâtisseurs. 32 heures. Un produit en production.
-        </motion.h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-          className="flex flex-wrap items-center gap-2"
-        >
-          {SHIPPED_METRICS.map((chip) => (
-            <span
-              key={chip}
-              className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[0.75rem] text-[var(--text-secondary)]"
-            >
-              {chip}
-            </span>
-          ))}
-        </motion.div>
-      </div>
+      {/* Header */}
+      <motion.h1
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: EASE }}
+        className="max-w-[26ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
+      >
+        5 bâtisseurs. 32 heures. Un produit en production.
+      </motion.h1>
 
       {/* 5-column team gallery */}
-      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {TEAM_MEMBERS.map((member, idx) => (
           <motion.div
             key={member.id}
@@ -244,22 +219,16 @@ export function Slide07Team() {
                 onReset={handleReset}
               />
 
-              <div className="mt-3.5 flex flex-1 flex-col justify-between px-1 pb-1">
-                <div>
-                  <h2 className="text-[1rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
-                    {member.name}
-                  </h2>
-                  <p className="mt-1 text-[0.8125rem] font-medium text-[#2563eb]">
-                    {member.role}
-                  </p>
-                  <p className="mt-2 text-[0.75rem] leading-relaxed text-[var(--text-secondary)]">
-                    {member.delivered}
-                  </p>
-                </div>
-
-                <div className="mt-3 border-t border-[var(--border-hairline)] pt-2 font-mono text-[0.6875rem] text-[var(--text-tertiary)]">
-                  {member.scope}
-                </div>
+              <div className="mt-3.5 flex flex-1 flex-col px-1 pb-1.5">
+                <h2 className="text-[1rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
+                  {member.name}
+                </h2>
+                <p className="mt-1 text-[0.8125rem] font-medium text-[#2563eb]">
+                  {member.role}
+                </p>
+                <p className="mt-2 text-[0.75rem] leading-relaxed text-[var(--text-secondary)]">
+                  {member.delivered}
+                </p>
               </div>
             </PrismCard>
           </motion.div>
