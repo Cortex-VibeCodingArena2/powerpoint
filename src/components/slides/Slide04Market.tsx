@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "motion/react";
-import { EU_TOP_MARKETS, MARKET_TIERS } from "@/data/deck-data";
+import { MARKET_TIERS } from "@/data/deck-data";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -26,43 +26,44 @@ const WHY_NOW_SIGNALS = [
 
 export function Slide04Market() {
   const [activeTier, setActiveTier] = useState<string>("som");
-  const maxEuCount = EU_TOP_MARKETS[0].count;
 
   return (
     <div className="mx-auto my-auto flex w-full max-w-[1260px] flex-col justify-center px-6 py-2 sm:px-10">
-      {/* Headline — sans kicker */}
-      <motion.h1
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: EASE }}
-        className="max-w-[26ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
-      >
-        1,57 million de PME européennes prêtes à basculer.
-      </motion.h1>
+      <div className="grid items-center gap-8 lg:grid-cols-[0.92fr_1.18fr] lg:gap-12">
+        {/* Left column: Giant "1,57 million" hero figure + 3 crisp signals */}
+        <div className="flex flex-col justify-between">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: EASE }}
+          >
+            <h1 className="text-[clamp(3.25rem,5.5vw,5.15rem)] font-semibold leading-[0.98] tracking-[-0.055em] text-[var(--text-primary)] tabular-nums">
+              1,57 million
+            </h1>
+            <p className="mt-3 max-w-[26ch] text-balance text-[clamp(1.2rem,2vw,1.65rem)] font-medium leading-[1.2] tracking-[-0.025em] text-[var(--text-secondary)]">
+              de PME européennes prêtes à basculer.
+            </p>
+          </motion.div>
 
-      {/* Main asymmetric editorial split */}
-      <div className="mt-5 grid items-stretch gap-7 lg:grid-cols-[0.88fr_1.32fr] lg:gap-10">
-        {/* Left column: Pourquoi maintenant (typographic hairline list, zero card bloat) */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
-          className="flex flex-col justify-between"
-        >
-          <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
+            className="mt-8 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]"
+          >
             {WHY_NOW_SIGNALS.map((item, idx) => (
               <motion.div
                 key={item.figure}
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.14 + idx * 0.07, ease: EASE }}
-                className="flex items-baseline justify-between gap-4 py-3.5"
+                transition={{ duration: 0.45, delay: 0.16 + idx * 0.07, ease: EASE }}
+                className="flex items-baseline justify-between gap-4 py-4.5"
               >
                 <div>
-                  <div className="font-mono text-[clamp(1.5rem,2.3vw,2.15rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] tabular-nums">
+                  <div className="font-mono text-[clamp(1.6rem,2.4vw,2.25rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--text-primary)] tabular-nums">
                     {item.figure}
                   </div>
-                  <div className="mt-1 text-[0.875rem] font-medium text-[var(--text-primary)]">
+                  <div className="mt-1.5 text-[0.9375rem] font-medium text-[var(--text-primary)]">
                     {item.label}
                   </div>
                 </div>
@@ -71,50 +72,15 @@ export function Slide04Market() {
                 </span>
               </motion.div>
             ))}
-          </div>
-
-          {/* Top 5 EU mini horizontal bar chart */}
-          <div className="mt-4">
-            <div className="mb-2.5 flex items-center justify-between text-[0.75rem] font-medium text-[var(--text-secondary)]">
-              <span>Top 5 marchés UE-27 (10–50 salariés)</span>
-              <span className="font-mono text-[var(--text-tertiary)]">Eurostat 2023</span>
-            </div>
-            <div className="space-y-2">
-              {EU_TOP_MARKETS.map((m, idx) => {
-                const widthPct = (m.count / maxEuCount) * 100;
-                const isFr = "highlight" in m && m.highlight;
-                return (
-                  <div key={m.code} className="grid grid-cols-[78px_1fr_64px] items-center gap-3 text-[0.8125rem]">
-                    <span className={isFr ? "font-semibold text-[var(--text-primary)]" : "text-[var(--text-secondary)]"}>
-                      {m.country}
-                    </span>
-                    <div className="h-2 overflow-hidden rounded-full bg-black/[0.06]">
-                      <motion.div
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 0.65, delay: 0.28 + idx * 0.06, ease: EASE }}
-                        style={{ width: `${widthPct}%`, transformOrigin: "left" }}
-                        className={`h-full rounded-full ${
-                          isFr ? "bg-[#2563eb]" : "bg-[#0b0b0d]/80"
-                        }`}
-                      />
-                    </div>
-                    <span className="text-right font-mono text-[0.75rem] text-[var(--text-secondary)] tabular-nums">
-                      {Math.round(m.count / 1000)} k
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Right column: Interactive TAM -> SAM -> 2% TAM Funnel Monolith */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
-          className="ajna-obsidian-field flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/12 p-5 text-[#f5f5f7] shadow-[0_28px_72px_-24px_rgba(5,5,7,0.5)] sm:p-6"
+          className="ajna-obsidian-field flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/12 p-6 text-[#f5f5f7] shadow-[0_28px_72px_-24px_rgba(5,5,7,0.5)] sm:p-7"
         >
           <div className="relative z-10 flex items-center justify-between gap-4">
             <span className="text-[0.875rem] font-medium text-zinc-300">
@@ -126,7 +92,7 @@ export function Slide04Market() {
           </div>
 
           {/* Stepped interactive funnel bars */}
-          <div className="relative z-10 my-4 space-y-2.5">
+          <div className="relative z-10 my-5 space-y-3">
             {MARKET_TIERS.map((tier, idx) => {
               const isSelected = activeTier === tier.id;
               const isHighlight = "highlight" in tier && tier.highlight;
@@ -137,7 +103,7 @@ export function Slide04Market() {
                   type="button"
                   onClick={() => setActiveTier(tier.id)}
                   onMouseEnter={() => setActiveTier(tier.id)}
-                  className={`group block w-full cursor-pointer rounded-2xl border p-3.5 text-left transition-all duration-300 ${
+                  className={`group block w-full cursor-pointer rounded-2xl border p-4 text-left transition-all duration-300 ${
                     isSelected
                       ? "border-cyan-200/40 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
                       : "border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.055]"
