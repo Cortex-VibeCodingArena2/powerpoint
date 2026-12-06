@@ -68,15 +68,6 @@ export function Slide04Market() {
           </motion.div>
         ))}
       </motion.div>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.42, ease: EASE }}
-        className="mt-6 font-mono text-[0.75rem] text-[var(--text-tertiary)]"
-      >
-        UE-27 · Eurostat 2023 · Appuyez sur N pour les sources détaillées
-      </motion.p>
     </div>
   );
 }
