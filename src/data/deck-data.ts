@@ -15,38 +15,65 @@ export interface SlideDefinition {
   };
 }
 
-/**
- * Slides [01] à [03] réservées pour intégration ultérieure
- * (Le Problème, La Solution, La Démo Live).
- */
-export const RESERVED_SLIDES: SlideDefinition[] = [
+export const RESERVED_SLIDES: SlideDefinition[] = [];
+
+export const ACTIVE_SLIDES: SlideDefinition[] = [
   {
     id: "slide-01",
     code: "01",
     label: "Le problème",
-    subtitle: "Qui souffre, pourquoi, pourquoi maintenant",
-    theme: "obsidian",
-    status: "reserved",
+    subtitle: "Pourquoi le mode freestyle atteint ses limites",
+    theme: "studio",
+    status: "active",
+    juryNotes: {
+      title: "Constat terrain PME & startups",
+      sourced: [
+        "En phase de démarrage, la vitesse prime sur la structure : les informations vivent entre mails, Drive et agendas.",
+        "Dès que l'équipe dépasse 10 personnes, les outils s'empilent et les tâches simples (retrouver une info, savoir qui valide, éviter un doublon) coûtent cher en temps.",
+      ],
+      hypotheses: [
+        "Le besoin apparaît dès 10 salariés, sans nécessiter un outil enterprise lourd.",
+      ],
+    },
   },
   {
     id: "slide-02",
     code: "02",
     label: "La solution",
-    subtitle: "Le MVP Ajna en une phrase claire",
+    subtitle: "Information, processus et juridique sur vos outils",
     theme: "studio",
-    status: "reserved",
+    status: "active",
+    juryNotes: {
+      title: "Proposition de valeur Ajna",
+      sourced: [
+        "Information : centralisation automatique et contrôle d'accès par rôle (chacun ne voit que son périmètre).",
+        "Processus : guidage étape par étape, identification des valideurs et alertes en cas d'oubli ou de doublon.",
+        "Juridique : réponses avant d'agir et alertes proactives sur les risques détectés. L'outil prévient, l'humain décide.",
+        "Zéro friction : Ajna se branche directement sur les outils déjà utilisés par l'équipe.",
+      ],
+      hypotheses: [
+        "L'adoption passe par le branchement natif (Google Workspace actif, Microsoft 365 prévu) sans changer les habitudes.",
+      ],
+    },
   },
   {
     id: "slide-03",
     code: "03",
     label: "La démo live",
-    subtitle: "Le cœur du pitch : le produit qui tourne",
+    subtitle: "Le produit Ajna en action",
     theme: "studio",
-    status: "reserved",
+    status: "active",
+    juryNotes: {
+      title: "Démonstration produit",
+      sourced: [
+        "Emplacement prêt à intégrer le lien Google Drive (.mp4) de la démo produit.",
+        "Possibilité également de charger un fichier .mp4 local directement depuis la slide.",
+      ],
+      hypotheses: [
+        "En attente du lien Google Drive pour l'intégration définitive dans la slide.",
+      ],
+    },
   },
-];
-
-export const ACTIVE_SLIDES: SlideDefinition[] = [
   {
     id: "slide-04",
     code: "04",

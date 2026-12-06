@@ -17,6 +17,9 @@ import {
   RESERVED_SLIDES,
   type SlideDefinition,
 } from "@/data/deck-data";
+import { Slide01Problem } from "@/components/slides/Slide01Problem";
+import { Slide02Solution } from "@/components/slides/Slide02Solution";
+import { Slide03Demo } from "@/components/slides/Slide03Demo";
 import { Slide04Market } from "@/components/slides/Slide04Market";
 import { Slide05Positioning } from "@/components/slides/Slide05Positioning";
 import { Slide06BusinessModel } from "@/components/slides/Slide06BusinessModel";
@@ -26,6 +29,9 @@ import { Slide08Closing } from "@/components/slides/Slide08Closing";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const SLIDE_COMPONENTS: Record<string, React.ComponentType> = {
+  "slide-01": Slide01Problem,
+  "slide-02": Slide02Solution,
+  "slide-03": Slide03Demo,
   "slide-04": Slide04Market,
   "slide-05": Slide05Positioning,
   "slide-06": Slide06BusinessModel,
@@ -160,9 +166,7 @@ export function PitchDeck() {
       ) {
         e.preventDefault();
         goPrev();
-      } else if (e.key >= "4" && e.key <= "8") {
-        goTo(Number(e.key) - 4);
-      } else if (e.key >= "1" && e.key <= "5") {
+      } else if (e.key >= "1" && e.key <= "8") {
         goTo(Number(e.key) - 1);
       }
     };
@@ -569,7 +573,7 @@ export function PitchDeck() {
 
               <div className="mx-auto flex w-full max-w-[1160px] flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 font-mono text-[0.75rem] text-zinc-500">
                 <span>← / → / Espace : naviguer</span>
-                <span>4–8 : accès direct · N : sources jury · F : plein écran</span>
+                <span>1–8 : accès direct · N : sources jury · F : plein écran</span>
               </div>
             </motion.div>
           )}
