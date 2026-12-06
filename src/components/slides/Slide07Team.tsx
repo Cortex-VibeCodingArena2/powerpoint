@@ -197,9 +197,9 @@ export function Slide07Team() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="max-w-[26ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
+        className="max-w-[34ch] text-balance text-[clamp(1.75rem,3vw,2.65rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)]"
       >
-        5 bâtisseurs. 32 heures. Un produit en production.
+        5 futurs ingénieurs DATA-IA. 32 heures. Un produit mis en place.
       </motion.h1>
 
       {/* 5-column team gallery */}
