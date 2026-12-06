@@ -202,7 +202,7 @@ export function PitchDeck() {
         }`}
       >
         {/* ===================================================================
-            TOP DECK CHROME — Adaptive Apple Frosted Glass (Obsidian / Studio)
+            TOP DECK CHROME: Adaptive Apple Frosted Glass (Obsidian / Studio)
            =================================================================== */}
         <header className="relative z-30 flex h-16 shrink-0 items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-3">
@@ -219,7 +219,7 @@ export function PitchDeck() {
             </button>
           </div>
 
-          {/* Center slide identifier — keeps slide H1 free of eyebrows */}
+          {/* Center slide identifier: keeps slide H1 free of eyebrows */}
           <div className="flex items-center gap-2.5 font-mono text-[0.75rem]">
             <span
               className={`rounded-md px-2 py-0.5 font-semibold tabular-nums ${
@@ -315,7 +315,7 @@ export function PitchDeck() {
         </main>
 
         {/* ===================================================================
-            BOTTOM FLOATING CONTROL DOCK — Adaptive Ajna Glass Pill
+            BOTTOM FLOATING CONTROL DOCK: Adaptive Ajna Glass Pill
            =================================================================== */}
         <footer className="pointer-events-none relative z-30 flex h-16 shrink-0 items-center justify-center px-4 pb-2">
           <nav
@@ -474,7 +474,7 @@ export function PitchDeck() {
         </AnimatePresence>
 
         {/* ===================================================================
-            SLIDE OVERVIEW OVERLAY (G) — Shows reserved 01–03 + active 04–08
+            SLIDE OVERVIEW OVERLAY (G): Shows reserved 01-03 + active 04-08
            =================================================================== */}
         <AnimatePresence>
           {showOverview && (

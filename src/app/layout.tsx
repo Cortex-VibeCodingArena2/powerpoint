@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   applicationName: "ajna",
-  title: "ajna — Pitch Deck Jury",
+  title: "ajna | Pitch Deck Jury",
   description:
     "L'intelligence collective, sous contrôle. Présentation marché, positionnement, business model et équipe Ajna.",
 };

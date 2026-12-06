@@ -18,14 +18,14 @@ export function Slide05Positioning() {
 
   return (
     <div className="mx-auto my-auto flex w-full max-w-[1260px] flex-col justify-center px-6 py-2 text-[#f5f5f7] sm:px-10">
-      {/* Headline — Obsidian pure ink */}
+      {/* Headline */}
       <motion.h1
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
         className="ajna-hero-title-glow max-w-[28ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
       >
-        Gouvernée, vérifiée et prévisible — taillée pour les PME.
+        Gouvernée, vérifiée et prévisible. Taillée pour les PME.
       </motion.h1>
 
       <div className="mt-6 grid items-stretch gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">

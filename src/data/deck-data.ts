@@ -85,8 +85,8 @@ export const ACTIVE_SLIDES: SlideDefinition[] = [
     juryNotes: {
       title: "Choix de positionnement & différenciation",
       sourced: [
-        "Cible prioritaire : PME de 10 à 50 salariés — France d'abord, puis expansion UE.",
-        "Modèles européens : Mistral Small 4 (0,15 $ / 0,60 $ par M tokens) et Mistral Large 4 (0,70 $ / 2,10 $ par M tokens) — source docs.mistral.ai.",
+        "Cible prioritaire : PME de 10 à 50 salariés (France d'abord, puis expansion UE).",
+        "Modèles européens : Mistral Small 4 (0,15 $ / 0,60 $ par M tokens) et Mistral Large 4 (0,70 $ / 2,10 $ par M tokens), source docs.mistral.ai.",
         "Architecture SaaS 100 % hébergée en UE (déploiement local abandonné : zéro devis, zéro installation client).",
         "Prototype fonctionnel : Data Cleaner amont (masquage IBAN/NIR/téléphones + quarantaine), RBAC serveur, double contrôle Cerveau + Challenger, connecteur Google Workspace.",
       ],

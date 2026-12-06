@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette monochrome Apple — Ajna Studio Light */
+  /* Palette monochrome Apple (Ajna Studio Light) */
   --bg-canvas: #f5f5f7;
   --bg-canvas-accent-1: rgba(255, 255, 255, 0.96);
   --bg-canvas-accent-2: rgba(224, 226, 232, 0.55);
@@ -41,7 +41,7 @@
   --prism-indigo-deep: #4f46e5;
   --briefing-accent: #2563eb;
 
-  /* Semantic state colors — strictly reserved for business meaning */
+  /* Semantic state colors: strictly reserved for business meaning */
   --status-success: #16a34a;
   --status-success-bg: rgba(22, 163, 74, 0.09);
   --status-success-border: rgba(22, 163, 74, 0.22);
