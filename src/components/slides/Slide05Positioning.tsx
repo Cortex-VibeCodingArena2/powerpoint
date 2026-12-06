@@ -25,7 +25,7 @@ export function Slide05Positioning() {
         transition={{ duration: 0.55, ease: EASE }}
         className="ajna-hero-title-glow max-w-[28ch] text-balance text-[clamp(1.85rem,3.2vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
       >
-        Souveraine, gouvernée et lisible — là où le marché laisse un vide.
+        Gouvernée, vérifiée et prévisible — taillée pour les PME.
       </motion.h1>
 
       <div className="mt-6 grid items-stretch gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
@@ -58,10 +58,10 @@ export function Slide05Positioning() {
 
             {/* Axis Labels */}
             <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-cyan-200/90">
-              Gouvernance & Souveraineté UE ↑
+              Contrôle & Gouvernance des données ↑
             </span>
             <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-zinc-500">
-              Non cloisonné · Hors UE
+              Sans cloisonnement métier
             </span>
             <span className="pointer-events-none absolute bottom-8 left-8 font-mono text-[0.6875rem] text-zinc-500">
               Lourd · Sur devis

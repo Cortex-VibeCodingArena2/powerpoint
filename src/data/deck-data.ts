@@ -157,7 +157,7 @@ export const ACTIVE_SLIDES: SlideDefinition[] = [
     juryNotes: {
       title: "Clôture & ouverture Q&A",
       sourced: [
-        "Rappel de la promesse Ajna : mémoire d'entreprise souveraine, vérifiée et cloisonnée par rôle.",
+        "Rappel de la promesse Ajna : mémoire d'entreprise actionnable, vérifiée et cloisonnée par rôle.",
         "Modèle simple : 10 €/siège/mois + IA Mistral à l'usage plafonnée ou BYOK.",
       ],
       hypotheses: [
@@ -222,11 +222,11 @@ export interface PositioningCompetitor {
 export const POSITIONING_COMPETITORS: PositioningCompetitor[] = [
   {
     id: "generalists",
-    name: "IA généralistes US",
+    name: "IA généralistes",
     tag: "ChatGPT · Copilot",
     x: 74,
     y: 26,
-    summary: "Faciles à adopter, mais sans cloisonnement métier, sans Data Cleaner ni souveraineté UE.",
+    summary: "Faciles à adopter, mais sans cloisonnement par rôle ni filtrage des données sensibles avant l’IA.",
   },
   {
     id: "enterprise",
@@ -242,16 +242,16 @@ export const POSITIONING_COMPETITORS: PositioningCompetitor[] = [
     tag: "Pipelines DIY",
     x: 36,
     y: 36,
-    summary: "Maintenance fragile, fuites de droits d'accès et coûts tokens imprévisibles.",
+    summary: "Maintenance fragile, fuites de droits d’accès et coûts tokens imprévisibles.",
   },
   {
     id: "ajna",
     name: "ajna",
-    tag: "Souverain · Gouverné · Plafonné",
+    tag: "Gouverné · Plafonné · BYOK",
     x: 84,
     y: 86,
     isAjna: true,
-    summary: "SaaS UE prêt en 5 min : Mistral, Data Cleaner, RBAC serveur, 10 €/siège + IA plafonnée ou BYOK.",
+    summary: "SaaS UE prêt en 5 min : Mistral ou BYOK, Data Cleaner, RBAC serveur, 10 €/siège + IA plafonnée.",
   },
 ];
 
@@ -272,10 +272,10 @@ export const POSITIONING_PILLARS: PositioningPillar[] = [
     linkedCompetitor: "generalists",
   },
   {
-    id: "sovereign",
-    title: "100 % Européen & SaaS",
-    metric: "Mistral Small 4 & Large 4",
-    line: "Hébergé dans l’UE, zéro installation locale, zéro devis : déployé en quelques minutes.",
+    id: "saas-eu",
+    title: "SaaS UE · Modèles Mistral",
+    metric: "Small 4 · Large 4 · BYOK",
+    line: "Hébergé dans l’UE, zéro installation locale, zéro devis : opérationnel en quelques minutes.",
     linkedCompetitor: "enterprise",
   },
   {

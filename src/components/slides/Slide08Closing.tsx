@@ -10,7 +10,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const ANCHORS = [
   "10 € / siège / mois",
   "Mistral UE · Plafonné ou BYOK",
-  "Souverain & gouverné",
+  "Gouverné & cloisonné",
 ] as const;
 
 export function Slide08Closing() {
@@ -52,7 +52,7 @@ export function Slide08Closing() {
       >
         L’intelligence de votre entreprise existe déjà.{" "}
         <span className="text-cyan-200">
-          Ajna la rend souveraine, vérifiée et sous contrôle.
+          Ajna la rend actionnable, vérifiée et sous contrôle.
         </span>
       </motion.h1>
 
