@@ -62,12 +62,12 @@ export function Slide06BusinessModel() {
               </span>
             </div>
 
-            <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-zinc-200">
+            <ul className="mt-5 space-y-2.5 text-[0.9375rem] text-white">
               {INCLUDED_ITEMS.map((item) => (
                 <li key={item} className="flex items-center gap-2.5">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-200"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-white"
                   />
                   <span>{item}</span>
                 </li>
