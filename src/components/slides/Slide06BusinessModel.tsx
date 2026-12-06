@@ -62,14 +62,11 @@ export function Slide06BusinessModel() {
 
           <div className="relative z-10 mt-8 rounded-2xl border border-white/14 bg-white/[0.065] p-5">
             <div className="text-[1rem] font-semibold text-white">
-              Option IA · Mistral UE
+              Intégration IA optionnelle
             </div>
 
-            <div className="mt-3.5 border-t border-white/12 pt-3.5 text-[0.875rem]">
-              <div className="text-zinc-400">Plafond mensuel</div>
-              <div className="mt-1 font-mono text-[1.0625rem] font-semibold text-white">
-                10 € max / mois
-              </div>
+            <div className="mt-3.5 border-t border-white/12 pt-3.5 text-[0.9375rem] font-medium text-zinc-200">
+              Facturé à l’usage, limité à 10 € par siège/mois
             </div>
           </div>
         </motion.div>
