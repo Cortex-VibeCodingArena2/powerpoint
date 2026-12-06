@@ -9,19 +9,16 @@ const POTENTIALS = [
   {
     id: "france",
     label: "Potentiel France",
-    share: "2 %",
     amount: "≈ 6,8 M€",
   },
   {
     id: "eu-sam",
     label: "Potentiel EU SAM",
-    share: "2 %",
     amount: "≈ 33,5 M€",
   },
   {
     id: "eu-tam",
     label: "Potentiel EU TAM",
-    share: "2 %",
     amount: "≈ 68 M€",
     highlight: true,
   },
@@ -95,27 +92,17 @@ export function Slide06BusinessModel() {
                   transition={{ duration: 0.48, delay: 0.2 + idx * 0.08, ease: EASE }}
                   className="flex items-baseline justify-between gap-6 py-7"
                 >
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="text-[1.125rem] font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.25rem]">
-                      {item.label}
-                    </span>
-                    <span className="font-mono text-[0.75rem] text-[var(--text-tertiary)]">
-                      {item.share}
-                    </span>
-                  </div>
+                  <span className="text-[1.125rem] font-semibold tracking-[-0.02em] text-[var(--text-primary)] sm:text-[1.25rem]">
+                    {item.label}
+                  </span>
 
-                  <div className="flex items-baseline gap-1.5">
-                    <span
-                      className={`font-mono text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums ${
-                        isHighlight ? "text-[#2563eb]" : "text-[var(--text-primary)]"
-                      }`}
-                    >
-                      {item.amount}
-                    </span>
-                    <span className="text-[0.8125rem] text-[var(--text-tertiary)]">
-                      / an
-                    </span>
-                  </div>
+                  <span
+                    className={`font-mono text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-none tracking-[-0.05em] tabular-nums ${
+                      isHighlight ? "text-[#2563eb]" : "text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {item.amount}
+                  </span>
                 </motion.div>
               );
             })}
