@@ -11,52 +11,52 @@ export function Slide05Positioning() {
   const [selectedId, setSelectedId] = useState<string>("ajna");
 
   return (
-    <div className="mx-auto my-auto flex w-full max-w-[960px] flex-col items-center justify-center px-6 py-2 text-[#f5f5f7] sm:px-10">
+    <div className="mx-auto my-auto flex w-full max-w-[960px] flex-col items-center justify-center px-6 py-2 text-[var(--text-primary)] sm:px-10">
       {/* Centered Headline */}
       <motion.h1
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="ajna-hero-title-glow max-w-[26ch] text-balance text-center text-[clamp(1.85rem,3.3vw,2.95rem)] font-semibold leading-[1.06] tracking-[-0.04em]"
+        className="max-w-[26ch] text-balance text-center text-[clamp(1.85rem,3.3vw,2.95rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]"
       >
         Gouvernée, vérifiée et prévisible. Taillée pour les PME.
       </motion.h1>
 
-      {/* Centered Interactive 2D Positioning Matrix */}
+      {/* Centered Interactive 2D Positioning Matrix (Studio Light Monochrome) */}
       <motion.div
         initial={{ opacity: 0, scale: 0.985 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-        className="relative mt-7 flex w-full max-w-[840px] flex-col justify-between rounded-[24px] border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl sm:p-7"
+        className="glass-elevated relative mt-7 flex w-full max-w-[840px] flex-col justify-between rounded-[24px] p-5 sm:p-7"
       >
         {/* Matrix Plot Area */}
         <div className="relative h-[330px] w-full sm:h-[390px]">
           {/* Quadrant grid */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 bottom-2 top-7 rounded-2xl border border-white/10"
+            className="pointer-events-none absolute inset-x-4 bottom-2 top-7 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface-subtle)]/70"
           >
-            {/* Sweet spot quadrant glow (top-right) */}
+            {/* Sweet spot quadrant tint (top-right) */}
             <div
               className="absolute right-0 top-0 h-1/2 w-1/2 rounded-tr-2xl"
               style={{
                 background:
-                  "radial-gradient(circle at 78% 24%, rgba(165, 243, 252, 0.17), rgba(129, 140, 248, 0.07) 52%, transparent 78%)",
+                  "radial-gradient(circle at 78% 24%, rgba(11, 11, 13, 0.075), rgba(11, 11, 13, 0.025) 54%, transparent 80%)",
               }}
             />
             {/* Center crosshairs */}
-            <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
-            <div className="absolute inset-y-0 left-1/2 w-px bg-white/10" />
+            <div className="absolute inset-x-0 top-1/2 h-px bg-[var(--border-hairline)]" />
+            <div className="absolute inset-y-0 left-1/2 w-px bg-[var(--border-hairline)]" />
           </div>
 
           {/* Axis Labels */}
-          <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 font-mono text-[0.6875rem] tracking-[0.04em] uppercase text-cyan-200/90">
+          <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 font-mono text-[0.6875rem] font-medium tracking-[0.04em] uppercase text-[var(--text-primary)]">
             Contrôle & Gouvernance des données ↑
           </span>
-          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.6875rem] text-zinc-500">
+          <span className="pointer-events-none absolute bottom-5 left-8 font-mono text-[0.6875rem] text-[var(--text-tertiary)]">
             Lourd · Sur devis
           </span>
-          <span className="pointer-events-none absolute bottom-5 right-8 font-mono text-[0.6875rem] text-cyan-200/80">
+          <span className="pointer-events-none absolute bottom-5 right-8 font-mono text-[0.6875rem] font-medium text-[var(--text-primary)]">
             Simple · Coût maîtrisé →
           </span>
 
@@ -80,8 +80,8 @@ export function Slide05Positioning() {
                     style={{ left: leftPct, top: topPct }}
                     className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none"
                   >
-                    <span className="ajna-aperture-pulse relative flex items-center gap-2.5 rounded-full border border-cyan-200/55 bg-[#050507] px-5 py-2.5 text-[#f5f5f7] transition-transform duration-200 group-hover:scale-105">
-                      <AjnaMark className="h-[16px] w-auto text-cyan-200" />
+                    <span className="relative flex items-center gap-2.5 rounded-full bg-[#0b0b0d] px-5 py-2.5 text-white shadow-[0_14px_34px_-10px_rgba(11,11,13,0.45)] ring-4 ring-black/[0.06] transition-transform duration-200 group-hover:scale-105">
+                      <AjnaMark className="h-[16px] w-auto text-white" />
                       <span className="text-[1rem] font-semibold tracking-[-0.03em]">
                         ajna
                       </span>
@@ -102,14 +102,14 @@ export function Slide05Positioning() {
                   style={{ left: leftPct, top: topPct }}
                   className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border px-3.5 py-2 text-left transition-all duration-200 ${
                     isSelected
-                      ? "border-white/40 bg-white/[0.14] text-white shadow-lg"
-                      : "border-white/14 bg-[#0b0b0f]/90 text-zinc-300 hover:border-white/28 hover:text-white"
+                      ? "border-[#0b0b0d]/35 bg-white text-[var(--text-primary)] shadow-[0_12px_28px_-12px_rgba(11,11,13,0.22)]"
+                      : "border-[var(--border-hairline)] bg-white/90 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   }`}
                 >
-                  <div className="whitespace-nowrap text-[0.875rem] font-medium">
+                  <div className="whitespace-nowrap text-[0.875rem] font-medium text-[var(--text-primary)]">
                     {comp.name}
                   </div>
-                  <div className="whitespace-nowrap font-mono text-[0.6875rem] text-zinc-400">
+                  <div className="whitespace-nowrap font-mono text-[0.6875rem] text-[var(--text-tertiary)]">
                     {comp.tag}
                   </div>
                 </motion.button>

@@ -80,7 +80,7 @@ export const ACTIVE_SLIDES: SlideDefinition[] = [
     code: "05",
     label: "Positionnement",
     subtitle: "Concurrence, différenciation, innovation",
-    theme: "obsidian",
+    theme: "studio",
     status: "active",
     juryNotes: {
       title: "Choix de positionnement & différenciation",
